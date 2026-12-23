@@ -1,3 +1,5 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -11,6 +13,9 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Five Infotech Backend is Running!");
 });
+
+// Temporary check: shows the URI with the password hidden
+console.log(process.env.MONGO_URI?.replace(/:([^:@\/]*)@/, (m, p) => `:[${p.length} chars]@`));
 
 mongoose
   .connect(process.env.MONGO_URI)
