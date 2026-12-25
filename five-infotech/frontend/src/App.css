@@ -619,6 +619,7 @@ footer p, footer > a:last-child {
 }
 
 .contact-form button {
+  font-size: 15px;
   border: none;
   cursor: pointer;
   justify-content: center;
