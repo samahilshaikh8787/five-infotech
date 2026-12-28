@@ -1,0 +1,15 @@
+/* Bada number = zyada movement. Minus = ulti disha */
+.hero .hero-content { translate: calc(var(--mx, 0) * -20px) calc(var(--my, 0) * -14px); }
+.hero .glow         { translate: calc(var(--mx, 0) * -70px) calc(var(--my, 0) * -50px); }
+.hero .hacker-image { translate: calc(var(--mx, 0) * 40px)  calc(var(--my, 0) * 28px); }
+.hero .icon-one     { translate: calc(var(--mx, 0) * 90px)  calc(var(--my, 0) * 70px); }
+.hero .icon-two     { translate: calc(var(--mx, 0) * -90px) calc(var(--my, 0) * -70px); }
+
+.mm-ring {
+  position: fixed; top: 0; left: 0;
+  width: 32px; height: 32px; margin: -16px 0 0 -16px;
+  border: 2px solid #38bdf8; border-radius: 50%;
+  pointer-events: none; opacity: 0; z-index: 9998;
+}
+
+@media (hover: none) { .mm-ring { display: none; } }
