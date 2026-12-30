@@ -1,416 +1,165 @@
-
-import { useState, useEffect } from "react";
-import {
-  Menu,
-  X,
-  Code,
-  Smartphone,
-  Globe,
-  Database,
-  ArrowRight,
-  CheckCircle,
-  Mail,
-  Phone,
-  MapPin,
-  Monitor,
-  ShieldCheck,
-} from "lucide-react";
+﻿import { useState, useEffect } from "react";
+import { Menu, X, Code, Smartphone, Globe, Database, Mail, MapPin, Check, Phone, ChevronLeft, ChevronRight } from "lucide-react";
 import "./App.css";
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+const links = ["Home", "About", "Services", "Solutions", "FAQ", "Contact"];
+const EMAIL = "hello@fiveinfotech.com";
+const PHONE = "+91 XXXXX XXXXX"; // apna asli number likhiye
+const points = ["Custom Solutions", "Friendly Support", "Modern Technology", "Clear Communication"];
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+// apni photos frontend/public folder mein rakhiye
+const slides = [
+  { image: "/hacker.png.jpeg", title: "Turning Your Ideas Into Digital Products" },
+];
 
-  useEffect(() => {
-    const elements = document.querySelectorAll(
-      ".section, .service-card, .project-card"
-    );
+const services = [
+  [Globe, "Web Development", "Modern, responsive and reliable websites for your business."],
+  [Smartphone, "App Development", "User-friendly mobile applications for your customers."],
+  [Code, "Software Development", "Custom software built around the way you work."],
+  [Database, "Database Solutions", "Secure database design and data management."],
+];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+const solutions = [
+  ["Business Websites", "Present your company clearly and collect enquiries online."],
+  ["Mobile Apps", "Reach your customers on their phones."],
+  ["Secure Portals", "Give your team and clients safe access to information."],
+];
 
-    elements.forEach((element) => observer.observe(element));
+const faqs = [
+  ["What services do you provide?", "Web, app and software development, and database solutions."],
+  ["Can you create a custom website?", "Yes, we build websites around your business needs."],
+  ["How can I contact you?", "Use the contact form or send us an email."],
+];
 
-    return () => observer.disconnect();
-  }, []);
-
-  const services = [
-    {
-      icon: <Globe />,
-      title: "Web Development",
-      desc: "Modern, responsive and powerful websites for your business.",
-    },
-    {
-      icon: <Smartphone />,
-      title: "App Development",
-      desc: "Creative and user-friendly mobile applications.",
-    },
-    {
-      icon: <Code />,
-      title: "Software Development",
-      desc: "Custom software solutions for your business needs.",
-    },
-    {
-      icon: <Database />,
-      title: "Database Solutions",
-      desc: "Secure database management and data solutions.",
-    },
-  ];
-
-  const projects = [
-    {
-      title: "Business Website",
-      category: "Web Development",
-      icon: <Monitor />,
-    },
-    {
-      title: "Smart Mobile App",
-      category: "App Development",
-      icon: <Smartphone />,
-    },
-    {
-      title: "Secure Portal",
-      category: "Software Development",
-      icon: <ShieldCheck />,
-    },
-  ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Thank you! Your message has been received!");
-    setFormData({ name: "", email: "", message: "" });
-  };
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const closeMenu = () => setMenuOpen(false);
-
+function Section({ id, title, text, alt, children }) {
   return (
-    <div className="website">
-
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <a href="#home" className="logo" onClick={closeMenu}>
-          <span>F</span>ive Infotech
-        </a>
-
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-
-        <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#services" onClick={closeMenu}>Services</a>
-          <a href="#projects" onClick={closeMenu}>Projects</a>
-          <a href="#faq" onClick={closeMenu}>FAQ</a>
-          <a href="#contact" onClick={closeMenu} className="nav-btn">
-            Contact Us
-          </a>
-        </div>
-      </nav>
-
-      {/* HERO SECTION */}
-      <section className="hero" id="home">
-        <div className="hero-content">
-          <p className="hero-tag">WELCOME TO FIVE INFOTECH</p>
-
-          <h1>
-            We Build <span>Digital</span>
-            <br />
-            Experiences
-          </h1>
-
-          <p className="hero-description">
-            We create modern websites, mobile applications and
-            innovative software solutions to help businesses grow
-            in the digital world.
-          </p>
-
-          <div className="hero-buttons">
-            <a href="#services" className="primary-btn">
-              Explore Services <ArrowRight size={18} />
-            </a>
-
-            <a href="#contact" className="secondary-btn">
-              Contact Us
-            </a>
-          </div>
-
-          <div className="hero-points">
-            <span><CheckCircle size={16} /> Creative Ideas</span>
-            <span><CheckCircle size={16} /> Modern Technology</span>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="glow"></div>
-
-          <img
-            src="/hacker.png"
-            alt="Hacker working on a laptop"
-            className="hacker-image"
-          />
-
-          <div className="floating-icon icon-one">
-            <Code />
-          </div>
-
-          <div className="floating-icon icon-two">
-            <Database />
-          </div>
-        </div>
-      </section>
-
-      {/* STATS SECTION */}
-      <section className="stats section">
-        <div className="stat-item">
-          <h2>100%</h2>
-          <p>Creative Solutions</p>
-        </div>
-
-        <div className="stat-item">
-          <h2>24/7</h2>
-          <p>Digital Support</p>
-        </div>
-
-        <div className="stat-item">
-          <h2>100+</h2>
-          <p>Ideas & Possibilities</p>
-        </div>
-      </section>
-
-      {/* ABOUT SECTION */}
-      <section className="about section" id="about">
-        <div className="section-heading">
-          <p className="section-tag">ABOUT US</p>
-          <h2>Turning Ideas Into <span>Reality</span></h2>
-          <p>
-            We believe technology can make life easier and
-            businesses stronger.
-          </p>
-        </div>
-
-        <div className="about-content">
-          <div className="about-card">
-            <div className="about-icon"><Code /></div>
-            <h3>Who We Are</h3>
-            <p>
-              Five Infotech focuses on building useful digital
-              products with modern technologies and creative thinking.
-            </p>
-          </div>
-
-          <div className="about-card">
-            <div className="about-icon"><ShieldCheck /></div>
-            <h3>Our Mission</h3>
-            <p>
-              Our mission is to provide reliable, secure and
-              innovative technology solutions.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES SECTION */}
-      <section className="services section" id="services">
-        <div className="section-heading">
-          <p className="section-tag">WHAT WE DO</p>
-          <h2>Our <span>Services</span></h2>
-          <p>Technology solutions designed for your growth.</p>
-        </div>
-
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <div className="service-card" key={index}>
-              <div className="service-icon">{service.icon}</div>
-              <h3>{service.title}</h3>
-              <p>{service.desc}</p>
-              <a href="#contact">
-                Learn More <ArrowRight size={16} />
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* PROJECTS SECTION */}
-      <section className="projects section" id="projects">
-        <div className="section-heading">
-          <p className="section-tag">OUR WORK</p>
-          <h2>Featured <span>Projects</span></h2>
-          <p>Some examples of the digital solutions we create.</p>
-        </div>
-
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div className="project-card" key={index}>
-              <div className="project-icon">{project.icon}</div>
-              <p>{project.category}</p>
-              <h3>{project.title}</h3>
-              <a href="#contact">
-                Discuss a Project <ArrowRight size={16} />
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ SECTION */}
-      <section className="faq section" id="faq">
-        <div className="section-heading">
-          <p className="section-tag">HAVE QUESTIONS?</p>
-          <h2>Frequently Asked <span>Questions</span></h2>
-          <p>Find answers to common questions about our services.</p>
-        </div>
-
-        <div className="faq-container">
-          <details className="faq-item">
-            <summary>What services does Five Infotech provide?</summary>
-            <p>
-              We provide web development, app development,
-              software development and database solutions.
-            </p>
-          </details>
-
-          <details className="faq-item">
-            <summary>Can you create a custom website?</summary>
-            <p>
-              Yes! We can create websites according to your
-              business needs.
-            </p>
-          </details>
-
-          <details className="faq-item">
-            <summary>Do you develop mobile applications?</summary>
-            <p>
-              Yes, we provide mobile application development solutions.
-            </p>
-          </details>
-
-          <details className="faq-item">
-            <summary>How can I contact Five Infotech?</summary>
-            <p>
-              You can contact us through the contact form
-              available on this website.
-            </p>
-          </details>
-        </div>
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section className="contact section" id="contact">
-        <div className="section-heading">
-          <p className="section-tag">GET IN TOUCH</p>
-          <h2>Let's Build Something <span>Great</span></h2>
-          <p>Have an idea? Let's discuss your next project.</p>
-        </div>
-
-        <div className="contact-container">
-          <div className="contact-info">
-            <h3>Contact Information</h3>
-            <p>We would love to hear from you.</p>
-
-            <div className="contact-detail">
-              <Mail />
-              <span>hello@fiveinfotech.com</span>
-            </div>
-
-            <div className="contact-detail">
-              <Phone />
-              <span>Contact us for phone details</span>
-            </div>
-
-            <div className="contact-detail">
-              <MapPin />
-              <span>India</span>
-            </div>
-          </div>
-
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-
-            <textarea
-              name="message"
-              placeholder="Your Message"
-              rows="5"
-              value={formData.message}
-              onChange={handleChange}
-              required
-            ></textarea>
-
-            <button type="submit" className="primary-btn">
-              Send Message <ArrowRight size={18} />
-            </button>
-          </form>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-        <a href="#home" className="logo">
-          <span>F</span>ive Infotech
-        </a>
-
-        <p>
-          Building the future with technology and innovation.
-        </p>
-
-        <div className="footer-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#projects">Projects</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <p className="copyright">
-          © {new Date().getFullYear()} Five Infotech. All rights reserved.
-        </p>
-      </footer>
-
-    </div>
+    <section id={id} className={alt ? "block alt" : "block"}>
+      <div className="wrap">
+        <h2>{title}</h2>
+        <p className="lead">{text}</p>
+        {children}
+      </div>
+    </section>
   );
 }
 
-export default App;
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  const [slide, setSlide] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const move = (n) => setSlide((i) => (i + n + slides.length) % slides.length);
+
+  useEffect(() => {
+    const t = setTimeout(() => move(1), 5000);
+    return () => clearTimeout(t);
+  }, [slide]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const send = (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `${f.get("message")}\n\n${f.get("name")} (${f.get("email")})`;
+    window.location.href = `mailto:${EMAIL}?subject=Website enquiry&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
+    <div className="website">
+      <header className={scrolled || open ? "navbar solid" : "navbar"}>
+        <div className="wrap nav-row">
+          <a href="#home" className="logo">Five Infotech</a>
+          <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Menu">
+            {open ? <X /> : <Menu />}
+          </button>
+          <nav className={open ? "nav-links open" : "nav-links"}>
+            {links.map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <section id="home" className="hero">
+        {slides.map((s, i) => (
+          <div key={s.image} className={i === slide ? "slide show" : "slide"}
+            style={{ backgroundImage: `linear-gradient(#0b1f3ab3, #0b1f3ab3), url(${s.image})` }} />
+        ))}
+        <div className="hero-text">
+          <p className="tag">CREATIVE &amp; INNOVATIVE</p>
+          <h1>{slides[slide].title}</h1>
+          <a href="#about" className="btn">Learn More</a>
+          <a href="#contact" className="btn outline">Contact Us</a>
+        </div>
+        {slides.length > 1 && (
+          <>
+            <button className="arrow left" onClick={() => move(-1)} aria-label="Previous slide"><ChevronLeft size={44} /></button>
+            <button className="arrow right" onClick={() => move(1)} aria-label="Next slide"><ChevronRight size={44} /></button>
+          </>
+        )}
+      </section>
+
+      <Section id="about" title="About Us" text="We believe technology should make business simpler.">
+        <div className="grid two">
+          <div className="card"><h3>Who We Are</h3><p>Five Infotech builds useful digital products with modern technologies and practical thinking.</p></div>
+          <div className="card"><h3>Our Mission</h3><p>To provide reliable, secure and innovative technology solutions.</p></div>
+        </div>
+        <div className="about-more">
+          <p>At Five Infotech, we build technology solutions that help businesses work better online. We listen to your needs and create products that are simple, secure and useful.</p>
+          <ul className="points">
+            {points.map((p) => <li key={p}><Check size={22} />{p}</li>)}
+          </ul>
+          <div className="call">
+            <span className="call-icon"><Phone /></span>
+            <div>
+              <strong>Call to ask any question</strong>
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a>
+            </div>
+          </div>
+          <a href="#contact" className="btn">Learn More</a>
+        </div>
+      </Section>
+
+      <Section id="services" title="Our Services" text="Everything you need to take your business online." alt>
+        <div className="grid four">
+          {services.map(([Icon, title, desc]) => (
+            <div className="card" key={title}><Icon className="icon" size={32} /><h3>{title}</h3><p>{desc}</p></div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="solutions" title="What We Build" text="Solutions for common business needs.">
+        <div className="grid three">
+          {solutions.map(([title, desc]) => (
+            <div className="card" key={title}><h3>{title}</h3><p>{desc}</p></div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="faq" title="Frequently Asked Questions" text="Quick answers about our work." alt>
+        <div className="narrow">
+          {faqs.map(([q, a]) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="contact" title="Contact Us" text="Tell us about your project.">
+        <form className="narrow form" onSubmit={send}>
+          <input name="name" placeholder="Your Name" required />
+          <input name="email" type="email" placeholder="Your Email" required />
+          <textarea name="message" rows="5" placeholder="Your Message" required />
+          <button className="btn" type="submit">Send Email</button>
+          <p><Mail size={16} /> {EMAIL} &nbsp; <MapPin size={16} /> India</p>
+        </form>
+      </Section>
+
+      <footer>Â© {new Date().getFullYear()} Five Infotech. All rights reserved.</footer>
+    </div>
+  );
+}

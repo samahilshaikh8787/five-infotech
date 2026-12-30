@@ -1,0 +1,51 @@
+/* 1. Scroll reveal */
+.fx-reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.fx-reveal.fx-in{opacity:1;transform:none}
+
+/* 2. Gradient text */
+.fx-gradient{background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6,#38bdf8);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-grad 6s linear infinite}
+@keyframes fx-grad{to{background-position:-300% 0}}
+
+/* 3. Floating */
+.fx-float{animation:fx-float 4s ease-in-out infinite}
+@keyframes fx-float{50%{transform:translateY(-16px)}}
+
+/* 4. Typewriter cursor */
+.fx-cursor{border-right:2px solid #38bdf8;margin-left:2px;animation:fx-blink .8s step-end infinite}
+@keyframes fx-blink{50%{border-color:transparent}}
+
+/* 6. 3D tilt */
+.fx-tilt{transition:transform .15s ease-out;transform-style:preserve-3d}
+
+/* 7. Button shine */
+.fx-shine{position:relative;overflow:hidden}
+.fx-shine::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.fx-shine:hover::after{left:125%;transition:left .7s}
+
+/* 8. Rotating glow border */
+@property --fx-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fx-glow{border:2px solid transparent;border-radius:16px;
+  background:linear-gradient(#0f1630,#0f1630) padding-box,
+    conic-gradient(from var(--fx-angle),#1e293b,#38bdf8,#a78bfa,#1e293b) border-box;
+  animation:fx-spin 4s linear infinite}
+@keyframes fx-spin{to{--fx-angle:360deg}}
+
+/* 9. Marquee */
+.fx-marquee{overflow:hidden;white-space:nowrap}
+.fx-track{display:inline-flex;animation:fx-scroll 20s linear infinite}
+.fx-track span{padding:0 2rem}
+.fx-marquee:hover .fx-track{animation-play-state:paused}
+@keyframes fx-scroll{to{transform:translateX(-50%)}}
+
+/* 10. Scroll progress bar */
+.fx-progress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:9999;transform-origin:left;
+  transform:scaleX(0);background:linear-gradient(90deg,#38bdf8,#a78bfa)}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-gradient,.fx-float,.fx-cursor,.fx-glow,.fx-track{animation:none}
+  .fx-reveal{opacity:1;transform:none;transition:none}
+  .fx-tilt{transform:none!important}
+  .fx-shine::after{display:none}
+}
