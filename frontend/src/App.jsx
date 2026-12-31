@@ -1,8 +1,8 @@
-﻿import { useState, useEffect } from "react";
-import { Menu, X, Code, Smartphone, Globe, Database, Mail, MapPin, Check, Phone, ChevronLeft, ChevronRight } from "lucide-react";
+﻿import { useState, useEffect, useRef } from "react";
+import { Menu, X, Code, Smartphone, Globe, Database, Mail, MapPin, Check, Phone, ChevronLeft, ChevronRight, Users, Cpu, Headset } from "lucide-react";
 import "./App.css";
 
-const links = ["Home", "About", "Services", "Solutions", "FAQ", "Contact"];
+const links = ["Home", "About", "Services", "Stats", "Solutions", "FAQ", "Contact"];
 const EMAIL = "hello@fiveinfotech.com";
 const PHONE = "+91 XXXXX XXXXX"; // apna asli number likhiye
 const points = ["Custom Solutions", "Friendly Support", "Modern Technology", "Clear Communication"];
@@ -41,6 +41,39 @@ function Section({ id, title, text, alt, children }) {
       </div>
     </section>
   );
+}
+
+const stats = [
+  [Code, 25, "+", "Projects Completed", "Creative digital solutions"],
+  [Users, 15, "+", "Happy Clients", "Building strong relationships"],
+  [Cpu, 10, "+", "Technologies", "Modern technology stack"],
+  [Headset, 24, "/7", "Support", "Always here to help"],
+];
+
+function Counter({ end, suffix }) {
+  const ref = useRef(null);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let n = 0;
+      timer = setInterval(() => {
+        n += 1;
+        setCount(n);
+        if (n >= end) clearInterval(timer);
+      }, 1500 / end);
+    });
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
+  }, [end]);
+
+  return <strong ref={ref}>{count}{suffix}</strong>;
 }
 
 export default function App() {
@@ -103,7 +136,31 @@ export default function App() {
           </>
         )}
       </section>
-
+<section className="process">
+  <style>{`
+    .process{padding:70px 24px;text-align:center;background:#fff}
+    .process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1100px;margin:36px auto 0}
+    .step{padding:32px 20px;border-radius:16px;background:#f0f9ff;border-bottom:4px solid #06b6d4;transition:.3s}
+    .step:hover{transform:translateY(-8px);box-shadow:0 14px 30px #0284c733}
+    .step b{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;color:#fff;font-size:22px;background:linear-gradient(135deg,#0284c7,#22d3ee)}
+  `}</style>
+  <h2>How We Work</h2>
+  <p>Four simple steps from idea to launch.</p>
+  <div className="process-grid">
+    {[
+      ["Discuss", "We understand your idea and needs."],
+      ["Design", "We plan the look and features."],
+      ["Develop", "We build and test your product."],
+      ["Deliver", "We launch it and support you."],
+    ].map(([title, text], i) => (
+      <div className="step" key={title}>
+        <b>{i + 1}</b>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+    ))}
+  </div>
+</section>
       <Section id="about" title="About Us" text="We believe technology should make business simpler.">
         <div className="grid two">
           <div className="card"><h3>Who We Are</h3><p>Five Infotech builds useful digital products with modern technologies and practical thinking.</p></div>
@@ -133,6 +190,33 @@ export default function App() {
         </div>
       </Section>
 
+      <section id="stats" className="stats-box">
+        <style>{`
+          .stats-box{padding:80px 24px;text-align:center;scroll-margin-top:72px;color:#cbd5e1;background:linear-gradient(135deg,#0b1f3a,#0e4a6e)}
+          .website .stats-box h2{color:#fff;font-size:34px}
+          .stats-tag{color:#22d3ee;font-weight:700;letter-spacing:2px;margin:0 0 8px}
+          .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1100px;margin:40px auto 0}
+          .stat-card{padding:36px 24px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff2e;transition:.3s}
+          .stat-card:hover{transform:translateY(-10px);border-color:#22d3ee;box-shadow:0 16px 32px #0006}
+          .stat-card svg{color:#22d3ee}
+          .stat-card strong{display:block;font-size:52px;color:#22d3ee}
+          .website .stat-card h3{color:#fff}
+        `}</style>
+        <p className="stats-tag">OUR ACHIEVEMENTS</p>
+        <h2>Growing With Innovation</h2>
+        <p>We turn ideas into powerful digital solutions.</p>
+        <div className="stats-grid">
+          {stats.map(([Icon, end, suffix, title, text]) => (
+            <div className="stat-card" key={title}>
+              <Icon size={35} />
+              <Counter end={end} suffix={suffix} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <Section id="solutions" title="What We Build" text="Solutions for common business needs.">
         <div className="grid three">
           {solutions.map(([title, desc]) => (
@@ -159,7 +243,7 @@ export default function App() {
         </form>
       </Section>
 
-      <footer>Â© {new Date().getFullYear()} Five Infotech. All rights reserved.</footer>
+      <footer>© {new Date().getFullYear()} Five Infotech. All rights reserved.</footer>
     </div>
   );
 }

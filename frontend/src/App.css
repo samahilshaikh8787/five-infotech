@@ -80,3 +80,47 @@ details:hover,.form input:hover,.form textarea:hover{border-color:#0284c7}
 .arrow:hover{opacity:1}
 .arrow.left{left:12px}
 .arrow.right{right:12px}
+
+/* ---------- ATTRACTIVE EXTRAS ---------- */
+.block h2::after{content:"";display:block;width:70px;height:4px;margin:12px auto 0;border-radius:4px;
+  background:linear-gradient(90deg,#0284c7,#22d3ee)}
+.website .btn:not(.outline){background:linear-gradient(90deg,#0284c7,#06b6d4);border-color:transparent}
+.block:not(.alt){background:radial-gradient(circle at 0 0,#e0f2fe,transparent 35%),#fff}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#0284c7,#22d3ee);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.card:hover::before{transform:scaleX(1)}
+.slide.show{animation:zoom 6s ease-out both}
+@keyframes zoom{from{scale:1}to{scale:1.1}}
+.hero-text>*{animation:rise .8s ease both}
+.hero-text h1{animation-delay:.2s}
+.hero-text .btn{animation-delay:.4s}
+@keyframes rise{from{opacity:0;translate:0 40px}}
+@supports (animation-timeline:view()){
+  .block h2,.card,.about-more,details,.form{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@media (prefers-reduced-motion:reduce){.website *{animation:none!important}}
+
+/* ---------- MORE COLOUR ---------- */
+#services{background:linear-gradient(135deg,#0b1f3a,#0e4a6e);color:#cbd5e1}
+.website #services h2{color:#fff}
+#services .card{background:#ffffff12;border-color:#ffffff2e}
+.website #services .card h3{color:#fff}
+#services .icon{width:64px;height:64px;padding:16px;border-radius:50%;color:#fff;
+  background:linear-gradient(135deg,#0284c7,#22d3ee)}
+#solutions .card{border-top:4px solid #06b6d4;background:linear-gradient(180deg,#f0f9ff,#fff)}
+footer{border-top:4px solid #06b6d4}
+/* ---------- ABOUT US DESIGN ---------- */
+#about{background:linear-gradient(180deg,#e0f2fe,#fff 60%)}
+#about .card{text-align:left;padding:40px 32px;border:0;border-radius:18px;color:#e0f2fe;
+  background:linear-gradient(135deg,#0b1f3a,#0369a1);box-shadow:0 14px 30px #0369a133}
+#about .card + .card{background:linear-gradient(135deg,#0369a1,#0891b2)}
+.website #about .card h3{color:#fff;font-size:24px}
+#about .card::after{content:"";position:absolute;right:-40px;bottom:-40px;
+  width:140px;height:140px;border-radius:50%;background:#ffffff1a;transition:transform .4s}
+#about .card:hover::after{transform:scale(1.8)}
+#about .about-more{max-width:860px;padding:40px;border-radius:18px;background:#fff;
+  box-shadow:0 12px 36px #0f172a14}
+#about .points li{padding:14px 18px;border-radius:10px;background:#f0f9ff;transition:.25s}
+#about .points li:hover{background:#0284c7;color:#fff;transform:translateX(8px)}
+#about .points li:hover svg{color:#fff}
